@@ -1,0 +1,37 @@
+.task-detail {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+
+.detail-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:12px; }
+.detail-head h2 { font-size:1.15rem; margin:0; font-weight:800; }
+.meta { color:var(--muted); font-size:0.9rem; }
+
+.detail-body {
+  color: var(--text);
+  font-size: 1rem;
+  line-height:1.6;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+
+.detail-actions { display:flex; gap:10px; flex-wrap:wrap; }
+
+.btn {
+  padding:10px 14px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.btn.primary { background: var(--accent); color:#fff; box-shadow: 0 10px 30px rgba(106,17,203,0.08); }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid rgba(15,23,42,0.06); }
+
+/* responsive tweak for long text */
+@media (max-width:640px) {
+  .detail-body { font-size: 0.98rem; }
+}

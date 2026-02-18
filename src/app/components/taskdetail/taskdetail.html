@@ -1,0 +1,11 @@
+<h2>Task Detail</h2>
+
+@if (task) {
+    <div>
+        <p>Name: {{ task.name }} </p>
+        <p>Description: {{ task.description }} </p>
+    </div>
+
+} @else {
+    <p>Task not Found.</p>
+}

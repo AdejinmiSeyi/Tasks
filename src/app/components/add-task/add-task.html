@@ -1,0 +1,15 @@
+<div>
+
+    <form class="add-task">
+        <label>Title <input class="input"  [(ngModel)]="taskName" name="taskName" placeholder="Enter task name"/></label>
+        <label>Description <textarea class="input" [(ngModel)]="taskDescription" name="taskDescription" placeholder="Enter Description" ></textarea></label>
+        <div class="row">
+            <input type="date" class="input date" />
+
+            <button type="submit" (click)="addTask()" class="btn primary">Add Task</button>
+
+            <p>You typed: {{ taskName }}</p>
+
+        </div>
+    </form>
+</div>

@@ -1,1 +1,45 @@
 /* You can add global styles to this file, and also import other style files */
+/* ---------- global / theme ---------- */
+:root{
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --accent: linear-gradient(135deg,#6a11cb,#2575fc);
+  --success: #16a34a;
+  --danger: #ef4444;
+  --card-shadow: 0 8px 20px rgba(12,15,25,0.06);
+  --radius: 10px;
+  --gap: 16px;
+  --max-width: 1100px;
+}
+
+/* simple reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body,#root,app-root { height: 100%; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height: 1.45;
+}
+
+/* app container */
+.app-container {
+  max-width: var(--max-width);
+  margin: 28px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+/* small utility helpers */
+.row { display:flex; gap:12px; align-items:center; }
+.col { display:flex; flex-direction:column; gap:8px; }
+.center { display:flex; justify-content:center; align-items:center; }
+.muted { color: var(--muted); font-size: 0.95rem; }
+.small { font-size: 0.9rem; }
+.hidden { display:none; }

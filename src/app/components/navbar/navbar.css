@@ -1,0 +1,55 @@
+/* expected structure:
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">...</div>
+    <div class="nav-links">
+      <a class="nav-link active">Tasks</a>
+      <a class="nav-link">Home</a>
+    </div>
+  </div>
+</nav>
+*/
+
+.navbar {
+  background: var(--panel);
+  border-radius: calc(var(--radius) * 0.85);
+  box-shadow: var(--card-shadow);
+  padding: 10px 16px;
+}
+
+.navbar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.brand {
+  font-weight:700;
+  letter-spacing:0.2px;
+  background: -webkit-linear-gradient(#6a11cb,#2575fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size:1.05rem;
+}
+
+.nav-links { display:flex; gap:8px; align-items:center; }
+
+.nav-link {
+  padding:8px 12px;
+  border-radius:8px;
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+  transition: background .15s, color .15s, transform .08s;
+}
+
+.nav-link:hover { background: rgba(39,39,57,0.04); transform: translateY(-1px); color: var(--text); }
+.nav-link.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(106,17,203,0.12);
+}

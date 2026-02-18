@@ -1,0 +1,17 @@
+<h2>Tasks</h2>
+<ul>
+    @for(task of tasks; track task.id) {
+        <li>
+            {{task.name | uppercaseTask}}
+            <a [routerLink]="['/task', task.id]" class="btn secondary">View Details</a>
+        </li>
+    }
+
+</ul>
+
+    
+
+  
+
+
+
