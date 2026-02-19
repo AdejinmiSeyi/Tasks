@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Taskservice, Task } from '../../services/taskservice';
 import { CommonModule } from '@angular/common';
+import { TaskApi } from '../../services/taskservice';
+import { TaskModel } from '../../models/taskmodel';
 
 
 @Component({
@@ -12,13 +13,16 @@ import { CommonModule } from '@angular/common';
   styleUrl: './taskdetail.css',
 })
 export class Taskdetail {
-  task?: Task;
+  task?: TaskModel |undefined;
 
-  constructor(private route: ActivatedRoute, private taskService: Taskservice) {}
+  constructor(private route: ActivatedRoute, private taskService: TaskApi) {}
 
   ngOnInit(){
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.task = this.taskService.getTaskById(id);
+    this.taskService.getTaskById(id).subscribe((foundTask: TaskModel) => {
+      this.task = foundTask;
+    }); 
+
   }
 
 }

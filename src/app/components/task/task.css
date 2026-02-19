@@ -35,3 +35,56 @@
 @media (max-width:640px) {
   .detail-body { font-size: 0.98rem; }
 }
+
+
+ /* Background gradient for the whole page */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #a8d0e6;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  padding: 2rem;
+}
+
+/* Title styling */
+h2 {
+  text-align: center;
+  color: #4b0082; /* deep purple */
+  margin-bottom: 1.5rem;
+}
+
+/* Task container */
+.task-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+/* Individual task card */
+.task-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Task title */
+.task-card h3 {
+  margin: 0;
+  color: #2a2a72; /* dark blue */
+}
+
+/* Task description */
+.task-card p {
+  margin-top: 0.5rem;
+  color: #555;
+}

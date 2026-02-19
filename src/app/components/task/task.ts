@@ -1,26 +1,35 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Taskservice, Task } from '../../services/taskservice';
-import { AsyncPipe, CommonModule } from '@angular/common';
+// import { Taskservice, Task } from '../../services/taskservice';
+import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { UppercaseTaskPipe } from '../../pipes/uppercase-task-pipe';
+import { TaskModel } from '../../models/taskmodel';
+import { TaskApi } from '../../task-api';
 
 @Component({
   selector: 'app-task',
   standalone: true,
-  imports: [AsyncPipe, CommonModule, RouterModule, UppercaseTaskPipe],
+  imports: [CommonModule, RouterModule, UppercaseTaskPipe],
   templateUrl: './task.html',
   styleUrl: './task.css',
 })
-export class Tasks {
-  tasks: Task[] = [];
+export class Tasks implements OnInit{
+  tasks: TaskModel[] = [];
 
-  constructor(private taskService: Taskservice) {}
+  constructor(private taskApi: TaskApi) {}
 
   // taskservice = inject(Taskservice);
 
   // task$ = this.taskservice.task$;
 
   ngOnInit(): void {
-    this.tasks = this.taskService.getTasks();
+    this.loadTasks();
+    // this.tasks = this.taskService.getTasks();
+  }
+
+  loadTasks() {
+    this.taskApi.getTasks().subscribe(data => {
+      this.tasks = data.slice(0, 10);
+    })
   }
 }

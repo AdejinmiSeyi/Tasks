@@ -1,8 +1,9 @@
-<h2>Tasks</h2>
-<ul>
+<h2>Tasks List</h2>
+<ul class="task-list">
     @for(task of tasks; track task.id) {
-        <li>
-            {{task.name | uppercaseTask}}
+        <li class="task-card">
+            <h3>{{task.title | uppercaseTask}}</h3>
+            <p>{{task.description }}</p>
             <a [routerLink]="['/task', task.id]" class="btn secondary">View Details</a>
         </li>
     }
@@ -10,6 +11,7 @@
 </ul>
 
     
+ <!-- <p>{{task.description ?? 'No description provided'}}</p> -->
 
   
 
